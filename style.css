@@ -103,6 +103,73 @@ h1 {
     border-radius: 2px;
 }
 
+/*Tabs*/
+:root { --panel: #3a2b47; --tab: #2b2035; }
+:root[data-theme="light"] { --panel: #e8ded4; --tab: #c2ad9b; }
+
+.tabs {
+    position: relative;
+    z-index: 2;              /* tabs sit on top of the box below */
+    display: flex;
+    margin: 0 0 -1px;
+    padding: 0;
+}
+
+.tab {
+    --slant: 18deg;          /* how much the sides lean */
+    position: relative;
+    z-index: 1;
+    margin-right: -16px;     /* tabs overlap a little */
+    padding: 12px 34px 11px;
+    border: 0;
+    background: none;
+    color: var(--accent-text);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Tab shape: two halves, each leaning inwards at the top */
+.tab::before,
+.tab::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: -1px;
+    width: calc(50% + 2px);
+    z-index: -1;
+    background: var(--tab);
+    border-radius: 10px 10px 0 0;
+    transform-origin: bottom;
+}
+.tab::before { left: 0;  transform: skewX(calc(var(--slant) * -1)); }
+.tab::after  { right: 0; transform: skewX(var(--slant)); }
+
+.tab:hover { color: var(--text); }
+.tab:not([aria-pressed="true"]):hover::before,
+.tab:not([aria-pressed="true"]):hover::after { filter: brightness(1.25); }
+
+/* Selected tab: same color as the box, so they look joined */
+.tab[aria-pressed="true"] { z-index: 3; color: var(--text); }
+.tab[aria-pressed="true"]::before,
+.tab[aria-pressed="true"]::after { background: var(--panel); }
+
+.tab:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: -3px;
+    border-radius: 8px;
+}
+
+.tab-body {
+    position: relative;
+    z-index: 1;
+    background: var(--panel);
+    border-radius: 0 20px 20px 20px;
+    padding: 56px 48px;
+}
+
+.tab-panel[hidden] { display: none; }
+
 /*Projects*/
 .projects {
     display: flex;
@@ -282,8 +349,20 @@ h2 {
     .project:nth-child(even) .text p { margin-left: 0; }
     .project:nth-child(even) .tools { justify-content: flex-start; }
     .project:nth-child(even) .links { align-items: flex-start; }
+
+    .tab-body { padding: 32px 20px; border-radius: 0 14px 14px 14px; }
+    .tab {
+        --slant: 12deg;
+        flex: 1 1 0;
+        min-width: 0;
+        margin-right: -10px;
+        padding: 10px 14px 9px;
+        font-size: 0.85rem;
+        text-align: center;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .link { transition: none; }
+    .link,
+    .tab { transition: none; }
 }
