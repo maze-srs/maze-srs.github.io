@@ -140,7 +140,7 @@ h2 {
 /*Tabs*/
 .tabs {
     display: flex;
-    margin-bottom: -1px;
+    margin-bottom: 0px;
 }
 
 .tab {
@@ -159,8 +159,7 @@ h2 {
 }
 
 /* Tab shape: two halves, each leaning inwards at the top */
-.tab::before,
-.tab::after {
+.tab::before, .tab::after {
     content: "";
     position: absolute;
     inset-block: 0;
