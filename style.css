@@ -6,9 +6,8 @@
     --plum: #7e608e;
     --ink: #2b2033;       /* derived: dark text */
     --plum-deep: #4f3860; /* derived: readable accent text on sand */
-    --font-display: "Young Serif", Georgia, "Times New Roman", serif;
-    --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
-
+    --font-display: "Charis SIL", Georgia, serif;
+    --font-body: "Gotu", system-ui, -apple-system, "Segoe UI", sans-serif;
     --bg: #1f1726;
     --text: var(--sand);
     --accent-text: var(--lilac);
@@ -60,16 +59,6 @@ body {
 /*Header*/
 .site-header { margin-bottom: 72px; }
 
-.site-header::after {
-    content: "";
-    display: block;
-    width: 72px;
-    height: 6px;
-    margin-top: 28px;
-    border-radius: 3px;
-    background: var(--accent);
-}
-
 h1,h2 {
     font-family: var(--font-display);
     font-weight: 400;
@@ -93,7 +82,7 @@ h2 {
 .meta,
 .detail h3 {
     font-size: 0.8125rem;
-    font-weight: 600;
+    font-family: var(--font-display);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--accent-text);
@@ -145,7 +134,7 @@ h2 {
 
 .tab {
     --shape: var(--tab);     /* color of the tab */
-    --slant: 18deg;          /* how much the sides lean */
+    --slant: 25deg;          /* how much the sides lean */
     position: relative;
     z-index: 1;
     margin-right: -16px;     /* tabs overlap a little */
@@ -154,8 +143,10 @@ h2 {
     background: none;
     color: var(--accent-text);
     font: inherit;
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-weight: 400;
     cursor: pointer;
+    
 }
 
 /* Tab shape: two halves, each leaning inwards at the top */
@@ -243,7 +234,7 @@ h2 {
 .shot img { height: 100%; }
 
 .detail { margin-bottom: 12px; }
-.detail h3 { display: inline; margin: 0 8px 0 0; }
+.detail h3 { display: inline; margin: 0 8px 0 0; font-size: 1rem; }
 .detail p { display: inline; margin: 0; }
 
 .tools {
