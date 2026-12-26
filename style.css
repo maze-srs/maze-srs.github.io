@@ -70,8 +70,7 @@ body {
     background: var(--accent);
 }
 
-h1,
-h2 {
+h1,h2 {
     font-family: var(--font-display);
     font-weight: 400;
     text-wrap: balance;
@@ -145,7 +144,7 @@ h2 {
 }
 
 .tab {
-    --shape: var(--tab);     /* color of the tab shape */
+    --shape: var(--tab);     /* color of the tab */
     --slant: 18deg;          /* how much the sides lean */
     position: relative;
     z-index: 1;
